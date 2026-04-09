@@ -22,14 +22,14 @@ app.post("/todos", (req, res) => {
     res.status(201).json(newTodo)
 });
 
-app.get("/todos:id", (req, res) =>{
+app.get("/todos/:id", (req, res) =>{
     const id = parseInt(req.params.id);
     const todo = todos.find((t) => t.id === id);
     if (!todo) return res.status(404).json({error: 'Not found'});
     res.status(200).json({todo})
 });
 
-app.patch("/todos:id", (req, res) =>{
+app.patch("/todos/:id", (req, res) =>{
     const id = parseInt(req.params.id);
     const todo = todos.find((t) => t.id === id);
     if (!todo) return res.status(404).json({error: 'Not found'});
@@ -37,7 +37,7 @@ app.patch("/todos:id", (req, res) =>{
     res.status(200).json({todo})
 });
 
-app.delete("/todos:id", (req, res) =>{
+app.delete("/todos/:id", (req, res) =>{
     const id = parseInt(req.params.id);
     const lenBefore = todos.length;
     todos = todos.filter((t) => t.id !== id)
